@@ -5,6 +5,9 @@ compaction and after a clear, but not on a resume, when it's already there; ther
 repeated. A subagent doesn't get it from the hook, so its prompt carries these rules (Prompting). A changed rule is
 changed here, with Tankun's OK.
 
+**Unio is abandoned** (owner, 2026-11-29): no session designs or builds Unio any more. This repository stays for its
+record and for the rules sessions here still follow while working on Tankun's other projects.
+
 These rules are for every Claude session in this repository. The **design
 session** (the design claude) designs Unio with Tankun: it proposes,
 explains, and keeps the record in DECISIONS.md and `standard/`. **Building

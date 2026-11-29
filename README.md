@@ -1,5 +1,7 @@
 # Unio
 
+**Abandoned** (2026-11-29). Nothing more is designed or built here.
+
 - Learn concepts in full, type them shortly.
 
 - To do math, you learn math. So, to do programming, you learn programming. The goal isn't no learning, rather it's plain words and ease where there should be.
