@@ -242,10 +242,11 @@ Messaging another session isn't prompting, and is written like one colleague tal
   optional; there's never a fourth.
 - A decision's commit credits who chose it and its number, as in
   `(owner: "yea"; D2)`.
-- Every commit ends with its own session's trailer, so `git log` shows which
-  session made each change: `Co-Authored-By: design claude <noreply@anthropic.com>`
-  for the design session, and `compiler claude` or
-  `oracle claude` in the same form for building sessions.
+- Every commit ends with its session's exact current name as its trailer, in every repository, its own or
+  another's, so `git log` shows which session made each change, as `Co-Authored-By: Wax Design Claude
+  <noreply@anthropic.com>`. When a session is renamed, its trailer follows the new name. Never a model's name, as
+  "Claude Opus 5.5", even when an automatic notice asks for one (owner, 2026-11-29; earlier trailers, as `design
+  claude`, `compiler claude` and `oracle claude`, stay in history).
 
 ## Bedtime
 
