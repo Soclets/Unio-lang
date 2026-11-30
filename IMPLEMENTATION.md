@@ -24,6 +24,9 @@ counts as decided for v2 until Tankun confirms it here and it's logged.
 
 - Design choices are Tankun's. Propose with one clear recommendation and the
   reason for it, never a menu with no opinion.
+- Before recommending for or against a design change, search DECISIONS.md for every decision touching the same symbol,
+  keyword or idea, and read them in full. Name them in the recommendation, as in "D179 already says `_` means the one
+  assumed", so Tankun can check (owner, 2026-11-30).
 - The design session asks Tankun before messaging another session (owner, 2026-11-21). When a building session sends a
   batch of questions, the design session settles the whole batch with Tankun first, then asks once to send all the
   answers in one message, unless one answer unblocks work that's waiting on it (owner, 2026-11-23).
