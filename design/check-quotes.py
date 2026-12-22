@@ -30,9 +30,13 @@ def read_transcript(path):
     for line in Path(path).read_text(encoding="utf-8").splitlines():
         row = json.loads(line)
         content = row.get("message", {}).get("content")
-        if row.get("type") == "user" and isinstance(content, str):
-            # Tankun's own messages are plain strings; tool results, notices and summaries aren't, or start with a tag.
-            if not content.startswith("<") and not content.startswith("This session is being continued"):
+        if row.get("type") == "user" and isinstance(content, list) and not row.get("isMeta"):
+            # A message sent with pictures is a list: its text, then a line naming each picture. Tool results have no text.
+            texts = [part.get("text", "") for part in content if isinstance(part, dict) and part.get("type") == "text"]
+            content = "\n".join(text for text in texts if not text.startswith(("<", "[Image: ", "[Request interrupted")))
+        if row.get("type") == "user" and isinstance(content, str) and content.strip():
+            # Tankun's own messages; notices and summaries start with a tag or these words, and so do other sessions'.
+            if not content.startswith(("<", "This session is being continued", "Another Claude session sent a message")):
                 owner.append(squash(content))
                 raw.append(content.strip())
                 events.append(("owner", content.strip()))
